@@ -278,8 +278,9 @@
                                            t-value="sum([m.weight or 0.0 for m in o.move_ids.filtered(lambda m: m.product_id.categ_id.main_category_id == category)])"/>
                                         <!--                                         <t t-set="cat_qty" -->
                                         <!--                                            t-value="sum([x or 0.0 for x in cat_lines.mapped('secondary_qty')])"/> -->
-                                        <t t-set="cat_qty"
-                                           t-value="sum([m.secondary_qty or 0.0 for m in o.move_ids.filtered(lambda m: m.product_id.categ_id.main_category_id == category)])"/>
+<!--                                        <t t-set="cat_qty"-->
+<!--                                           t-value="sum([m.secondary_qty or 0.0 for m in o.move_ids.filtered(lambda m: m.product_id.categ_id.main_category_id == category)])"/>-->
+                                        <t t-set="cat_qty" t-value="sum(cat_moves.mapped('custom_report_qty'))"/>
                                         <t t-set="cat_amount"
                                            t-value="sum([x or 0.0 for x in cat_lines.mapped('price_subtotal')])"/>
                                         <t t-set="grand_total_qty" t-value="grand_total_qty + cat_qty"/>

@@ -10,6 +10,12 @@ class SaleOrderLine(models.Model):
 
     secondary_uom = fields.Many2one("uom.uom", string="Secondary UOM", readonly=True, store=True)
     secondary_qty = fields.Float(string="Secondary Qty", digits=(16, 0))
+    custom_report_qty = fields.Float(string="Custom Report Qty", digits=(16, 0),readonly=False,)
+
+    @api.onchange('product_uom_qty')
+    def _onchange_custom_report_qty(self):
+        for rec in self:
+            rec.custom_report_qty = rec.product_uom_qty
 
     # @api.depends('product_uom', 'product_uom_qty', 'secondary_qty', 'product_id')
     # def _compute_secondary_qty(self):
@@ -214,5 +220,5 @@ class SaleOrderLine(models.Model):
     def _prepare_procurement_values(self, group_id=False):
 
         res = super(SaleOrderLine, self)._prepare_procurement_values(group_id)
-        res.update({'secondary_uom': self.secondary_uom, 'secondary_qty': self.secondary_qty})
+        res.update({'secondary_uom': self.secondary_uom, 'secondary_qty': self.secondary_qty,'custom_report_qty': self.custom_report_qty,})
         return res

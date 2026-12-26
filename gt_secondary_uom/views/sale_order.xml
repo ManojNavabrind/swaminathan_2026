@@ -8,6 +8,7 @@
             <!-- Locate the tree view inside the order lines -->
             <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="after">
                 <field name="secondary_qty"/>
+                <field name="custom_report_qty"/>
             </xpath>
         </field>
     </record>

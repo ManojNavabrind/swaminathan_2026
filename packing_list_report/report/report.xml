@@ -34,7 +34,7 @@
                 <div class="font-roboto-thin">
                     <div class="page">
                         <!-- HEADER START -->
-                        <div class="header" >
+                        <div class="header">
                             <t t-foreach="docs" t-as="o">
                                 <div style="float:left;width:100%;height:100%;color: #666;font-weight:bold;line-height:1.5;">
                                     <div style="float:left;width:60%;margin-top:15px;">
@@ -210,42 +210,42 @@
                                             <strong>Buyer</strong>
                                         </div>
                                         <div style="text-align: left; padding-left: 70px;font-size:16px;">
-<!--                                            <t t-esc="o.partner_id.name"/>-->
-<!--                                            <br/>-->
-                                                <t t-if="o.vendor_address">
+                                            <!--                                            <t t-esc="o.partner_id.name"/>-->
+                                            <!--                                            <br/>-->
+                                            <t t-if="o.vendor_address">
                                                 <t t-esc="o.vendor_address"/>
                                                 <br/>
-                                                </t>
-                                                <t t-else="">
+                                            </t>
+                                            <t t-else="">
 
-                                                </t>
+                                            </t>
 
-<!--                                            <t t-if="o.partner_id.street">-->
-<!--                                                <t t-esc="o.partner_id.street"/>-->
-<!--                                                <br/>-->
-<!--                                            </t>-->
+                                            <!--                                            <t t-if="o.partner_id.street">-->
+                                            <!--                                                <t t-esc="o.partner_id.street"/>-->
+                                            <!--                                                <br/>-->
+                                            <!--                                            </t>-->
 
-<!--                                            <t t-if="o.partner_id.street2">-->
-<!--                                                <t t-esc="o.partner_id.street2"/>-->
-<!--                                                <br/>-->
-<!--                                            </t>-->
-<!--                                            <t t-if="o.partner_id.city">-->
-<!--                                                <t t-esc="o.partner_id.city"/>-->
-<!--                                                <br/>-->
-<!--                                            </t>-->
-<!--                                            <t t-if="o.partner_id.state_id"><t t-esc="o.partner_id.state_id.name"/>,-->
-<!--                                                <t t-esc="o.partner_id.zip"/>-->
-<!--                                                <br/>-->
-<!--                                            </t>-->
-<!--                                            <t t-if="o.partner_id.country_id">-->
-<!--                                                <t t-esc="o.partner_id.country_id.name"/>-->
-<!--                                                <br/>-->
-<!--                                            </t>-->
-<!--                                            <t t-if="o.partner_id.phone">-->
-<!--                                                <strong>Ph:</strong>-->
-<!--                                                <t t-esc="o.partner_id.phone"/>-->
-<!--                                                <br/>-->
-<!--                                            </t>-->
+                                            <!--                                            <t t-if="o.partner_id.street2">-->
+                                            <!--                                                <t t-esc="o.partner_id.street2"/>-->
+                                            <!--                                                <br/>-->
+                                            <!--                                            </t>-->
+                                            <!--                                            <t t-if="o.partner_id.city">-->
+                                            <!--                                                <t t-esc="o.partner_id.city"/>-->
+                                            <!--                                                <br/>-->
+                                            <!--                                            </t>-->
+                                            <!--                                            <t t-if="o.partner_id.state_id"><t t-esc="o.partner_id.state_id.name"/>,-->
+                                            <!--                                                <t t-esc="o.partner_id.zip"/>-->
+                                            <!--                                                <br/>-->
+                                            <!--                                            </t>-->
+                                            <!--                                            <t t-if="o.partner_id.country_id">-->
+                                            <!--                                                <t t-esc="o.partner_id.country_id.name"/>-->
+                                            <!--                                                <br/>-->
+                                            <!--                                            </t>-->
+                                            <!--                                            <t t-if="o.partner_id.phone">-->
+                                            <!--                                                <strong>Ph:</strong>-->
+                                            <!--                                                <t t-esc="o.partner_id.phone"/>-->
+                                            <!--                                                <br/>-->
+                                            <!--                                            </t>-->
                                         </div>
                                         <br/>
                                     </td>
@@ -380,12 +380,12 @@
                                             t-if="not has_serial_number">
                                             <strong>Quantity</strong>
                                         </th>
-<!--                                        <th name="th_sml_second_qty_ordered" style="text-align:center;">-->
-<!--                                        <strong>Secondary Quantity</strong>-->
-<!--                                        </th>-->
-<!--                                        <th name="lot_serial">-->
-<!--                                            Lot/Serial Number-->
-<!--                                        </th>-->
+                                        <!--                                        <th name="th_sml_second_qty_ordered" style="text-align:center;">-->
+                                        <!--                                        <strong>Secondary Quantity</strong>-->
+                                        <!--                                        </th>-->
+                                        <!--                                        <th name="lot_serial">-->
+                                        <!--                                            Lot/Serial Number-->
+                                        <!--                                        </th>-->
                                         <th name="th_sml_net" style="text-align:center;">
                                             <strong>Net Weight(Kg)</strong>
                                         </th>
@@ -394,7 +394,7 @@
                                         </th>
                                     </tr>
                                 </thead>
-                                    <tbody style="font-size:14px;font-weight:normal;">
+                                <tbody style="font-size:14px;font-weight:normal;">
                                     <t t-set="section_qty" t-value="0"/>
                                     <t t-set="section_net_weight" t-value="0"/>
                                     <t t-set="section_gross_weight" t-value="0"/>
@@ -410,8 +410,8 @@
                                                     <td style="text-align:center;font-weight:bold;">
                                                         <t t-esc="'%.2f' % section_qty"/>
                                                     </td>
-<!--                                                    <td></td>-->
-<!--                                                    <td></td>-->
+                                                    <!--                                                    <td></td>-->
+                                                    <!--                                                    <td></td>-->
                                                     <td style="text-align:center;font-weight:bold;">
 
                                                         <t t-esc="'%.3f' % section_net_weight"/>
@@ -451,56 +451,58 @@
                                                     <t t-esc="line.product_id.name"/>
                                                 </td>
 
-<!--                                                <td style="text-align:center;">-->
-<!--                                                    &lt;!&ndash; Using quantity_done or product_uom_qty depending on picking state &ndash;&gt;-->
-<!--                                                    <t t-set="qty" t-value="line.quantity or line.product_uom_qty"/>-->
-<!--                                                    <t t-esc="'%.0f' % qty"/>-->
-<!--                                                    <t t-set="total_pieces" t-value="total_pieces + qty"/>-->
-<!--                                                    <t t-set="section_qty" t-value="section_qty + qty"/>-->
+                                                <!--                                                <td style="text-align:center;">-->
+                                                <!--                                                    &lt;!&ndash; Using quantity_done or product_uom_qty depending on picking state &ndash;&gt;-->
+                                                <!--                                                    <t t-set="qty" t-value="line.quantity or line.product_uom_qty"/>-->
+                                                <!--                                                    <t t-esc="'%.0f' % qty"/>-->
+                                                <!--                                                    <t t-set="total_pieces" t-value="total_pieces + qty"/>-->
+                                                <!--                                                    <t t-set="section_qty" t-value="section_qty + qty"/>-->
 
-<!--                                                </td>-->
-<!--                                                <td>-->
-<!--                                                    <t t-esc="line.move_line_ids.mapped('secondary_done')"/>-->
-<!--                                                </td>-->
-<!--                                                <td style="text-align:center;">-->
+                                                <!--                                                </td>-->
+                                                <!--                                                <td>-->
+                                                <!--                                                    <t t-esc="line.move_line_ids.mapped('secondary_done')"/>-->
+                                                <!--                                                </td>-->
+                                                <!--                                                <td style="text-align:center;">-->
 
-<!--                                                    <t t-set="secondary_qty"-->
-<!--                                                       t-value="line.move_line_ids and line.move_line_ids[0].secondary_done or 0.0"/>-->
+                                                <!--                                                    <t t-set="secondary_qty"-->
+                                                <!--                                                       t-value="line.move_line_ids and line.move_line_ids[0].secondary_done or 0.0"/>-->
 
-<!--                                                    <t t-esc="secondary_qty"-->
-<!--                                                       t-options="{'widget': 'float', 'precision': 2}"/>-->
-<!--                                                    <t t-if="secondary_qty == 1">-->
-<!--                                                        <span> Piece</span>-->
-<!--                                                    </t>-->
-<!--                                                    <t t-else="">-->
-<!--                                                        <span> Pieces</span>-->
-<!--                                                    </t>-->
+                                                <!--                                                    <t t-esc="secondary_qty"-->
+                                                <!--                                                       t-options="{'widget': 'float', 'precision': 2}"/>-->
+                                                <!--                                                    <t t-if="secondary_qty == 1">-->
+                                                <!--                                                        <span> Piece</span>-->
+                                                <!--                                                    </t>-->
+                                                <!--                                                    <t t-else="">-->
+                                                <!--                                                        <span> Pieces</span>-->
+                                                <!--                                                    </t>-->
 
-<!--                                                    <t t-set="section_qty"-->
-<!--                                                       t-value="section_qty + secondary_qty"/>-->
-<!--                                                    <t t-set="total_pieces" t-value="total_pieces + secondary_qty"/>-->
+                                                <!--                                                    <t t-set="section_qty"-->
+                                                <!--                                                       t-value="section_qty + secondary_qty"/>-->
+                                                <!--                                                    <t t-set="total_pieces" t-value="total_pieces + secondary_qty"/>-->
 
-<!--                                                </td>-->
-                                                    <td style="text-align:center;">
-                                                        <t t-set="secondary_qty"
-                                                           t-value="line.move_line_ids and line.move_line_ids[0].secondary_done or 0.0"/>
+                                                <!--                                                </td>-->
+                                                <td style="text-align:center;">
+                                                    <t t-set="report_qty" t-value="line.custom_report_qty or 0.0"/>
 
-                                                        <span>
-                                                            <t t-esc="secondary_qty"
-                                                               t-options="{'widget': 'float', 'precision': 2}"/>
-                                                            <t t-if="secondary_qty == 1"> Piece</t>
-                                                            <t t-else=""> Pieces</t>
-                                                        </span>
+                                                    <span>
+                                                        <t t-esc="report_qty"
+                                                           t-options="{'widget': 'float', 'precision': 2}"/>
+                                                        <t t-if="report_qty == 1">Piece</t>
+                                                        <t t-else="">Pieces</t>
+                                                    </span>
 
-                                                        <t t-set="section_qty" t-value="section_qty + secondary_qty"/>
-                                                        <t t-set="total_pieces" t-value="total_pieces + secondary_qty"/>
-                                                    </td>
-<!--                                                <td style="text-align:center;">-->
-<!--&lt;!&ndash;                                                    <t t-esc="', '.join(line.move_line_ids.mapped('lot_id.name'))"/>&ndash;&gt;-->
-<!--                                                </td>-->
+                                                    <t t-set="section_qty" t-value="section_qty + report_qty"/>
+                                                    <t t-set="total_pieces" t-value="total_pieces + report_qty"/>
+                                                </td>
+                                                <!--                                                <td style="text-align:center;">-->
+                                                <!--&lt;!&ndash;                                                    <t t-esc="', '.join(line.move_line_ids.mapped('lot_id.name'))"/>&ndash;&gt;-->
+                                                <!--                                                </td>-->
                                                 <td style="text-align:center;">
                                                     <!-- NET WEIGHT -->
                                                     <t t-esc="'%.3f' % (line.weight or 0.0)"/>
+                                                    <!-- Section-wise Net Weight -->
+                                                    <t t-set="section_net_weight"
+                                                       t-value="section_net_weight + (line.weight or 0.0)"/>
                                                     <t t-set="total_net_weight"
                                                        t-value="total_net_weight + (line.weight or 0.0)"/>
                                                 </td>
@@ -509,6 +511,9 @@
                                                     <t t-if="line.gross_weight">
                                                         <t t-esc="'%.3f' % line.gross_weight"/>
                                                     </t>
+                                                    <!-- Section-wise Gross Weight -->
+                                                    <t t-set="section_gross_weight"
+                                                       t-value="section_gross_weight + (line.gross_weight or 0.0)"/>
                                                     <t t-set="total_gross_weight"
                                                        t-value="total_gross_weight + (line.gross_weight or 0.0)"/>
                                                 </td>
@@ -523,8 +528,8 @@
                                         <td style="text-align:center;font-weight:bold;">
                                             <t t-esc="'%.2f' % section_qty"/>
                                         </td>
-<!--                                        <td style="text-align:left;font-weight:bold;"></td>-->
-<!--                                        <td style="text-align:left;font-weight:bold;"></td>-->
+                                        <!--                                        <td style="text-align:left;font-weight:bold;"></td>-->
+                                        <!--                                        <td style="text-align:left;font-weight:bold;"></td>-->
                                         <!-- Net Weight Total -->
                                         <td style="text-align:center;font-weight:bold;">
                                             <t t-esc="'%.3f' % total_net_weight"/>

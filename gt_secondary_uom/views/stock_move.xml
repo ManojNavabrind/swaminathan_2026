@@ -5,7 +5,13 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
-
+            <xpath expr="//header" position="inside">
+                <button name="action_fill_custom_report_qty"
+                        type="object"
+                        string="Fill Custom Report Qty"
+                        class="btn-primary"
+                        groups="gt_secondary_uom.group_inventory_secondary_uom"/>
+            </xpath>
             <!-- Enable Section Widget -->
             <xpath expr="//field[@name='move_ids_without_package']" position="attributes">
                 <attribute name="widget">section_and_note_one2many</attribute>
@@ -13,7 +19,7 @@
 
             <xpath expr="//field[@name='move_ids_without_package']/tree" position="inside">
                 <field name="display_type" column_invisible="1"/>
-                <field name="company_id"  column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
                 <control>
                     <create string="Add a line"/>
                     <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
@@ -43,20 +49,22 @@
             </xpath>
 
             <!-- Product Optional -->
-            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']" position="attributes">
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']"
+                   position="attributes">
                 <attribute name="required">not display_type</attribute>
                 <attribute name="invisible">display_type in ('line_section', 'line_note')</attribute>
             </xpath>
 
             <!-- UoM Optional (Fixes Browser Validation) -->
-            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom']" position="attributes">
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom']"
+                   position="attributes">
                 <attribute name="required">not display_type</attribute>
                 <attribute name="invisible">display_type in ('line_section', 'line_note')</attribute>
             </xpath>
 
             <!-- Hide Quantity -->
             <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='quantity']" position="attributes">
-                 <attribute name="invisible">display_type in ('line_section', 'line_note')</attribute>
+                <attribute name="invisible">display_type in ('line_section', 'line_note')</attribute>
             </xpath>
 
         </field>

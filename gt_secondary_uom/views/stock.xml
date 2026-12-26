@@ -9,11 +9,19 @@
         <field name="arch" type="xml">
             <xpath expr="//tree/field[@name='product_uom']" position="after">
                 <field name="show_operations" column_invisible="1" readonly="1"/>
-                <field name="secondary_qty"  readonly="not is_initial_demand_editable or show_operations and is_locked and not is_initial_demand_editable" groups="gt_secondary_uom.group_inventory_secondary_uom" force_save="1" optional="show"/>
-                <field name="secondary_done" readonly="not product_id" column_invisible="parent.state in ['draft']" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
-                <field name="secondary_uom" options="{'no_create': True}" groups="gt_secondary_uom.group_inventory_secondary_uom" force_save="1" optional="show"/>
+                <field name="secondary_qty"
+                       readonly="not is_initial_demand_editable or show_operations and is_locked and not is_initial_demand_editable"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" force_save="1" optional="show"/>
+                <field name="secondary_done" readonly="not product_id" column_invisible="parent.state in ['draft']"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
+                <field name="secondary_uom" options="{'no_create': True}"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" force_save="1" optional="show"/>
+                <field name="custom_report_qty" string="Custom Report Qty" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show" readonly="0" force_save="1"/>
                 <field name="weight"/>
                 <field name="gross_weight"/>
+            </xpath>
+            <xpath expr="//field[@name='custom_report_qty']" position="attributes">
+                <attribute name="readonly">False</attribute>
             </xpath>
         </field>
     </record>
@@ -26,7 +34,8 @@
         <field name="arch" type="xml">
             <xpath expr="//tree" position="inside">
                 <field name="secondary_done" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
-                <field name="secondary_uom" options="{'no_create': True}" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
+                <field name="secondary_uom" options="{'no_create': True}"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
             </xpath>
         </field>
     </record>
@@ -38,8 +47,10 @@
         <field name="priority">99</field>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='product_uom_id']" position="after">
-                <field name="secondary_done" string="Secondary Qty" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
-                <field name="secondary_uom" options="{'no_create': True}" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
+                <field name="secondary_done" string="Secondary Qty"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
+                <field name="secondary_uom" options="{'no_create': True}"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
             </xpath>
         </field>
     </record>
@@ -51,8 +62,10 @@
         <field name="priority">99</field>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='product_uom_id']" position="after">
-                <field name="secondary_done" string="Secondary Qty" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
-                <field name="secondary_uom" options="{'no_create': True}" groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
+                <field name="secondary_done" string="Secondary Qty"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
+                <field name="secondary_uom" options="{'no_create': True}"
+                       groups="gt_secondary_uom.group_inventory_secondary_uom" optional="show"/>
             </xpath>
         </field>
     </record>

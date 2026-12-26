@@ -20,6 +20,7 @@ class StockMove(models.Model):
     secondary_uom = fields.Many2one("uom.uom", string="Secondary UOM", readonly=True, store=True)
     weight = fields.Float(string="Weight",digits="Product Unit of Measure")
     gross_weight = fields.Float(string="Gross Weight",digits="Product Unit of Measure")
+    custom_report_qty = fields.Float(string="Custom Report Qty", digits=(16, 0))
 
     def _prepare_procurement_values(self):
         res = super()._prepare_procurement_values()
@@ -29,6 +30,7 @@ class StockMove(models.Model):
         })
 
         return res
+
 
     def manage_secondary_uom(self):
         self.ensure_one()
@@ -92,6 +94,17 @@ class StockMove(models.Model):
                 self.quantity = self.secondary_uom._compute_quantity(self.secondary_done, self.product_uom)
             elif self.product_id.factor:
                 self.quantity = (self.secondary_done or 1) / (self.product_id.factor or 0)
+
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            sale_line_id = vals.get('sale_line_id')
+            if sale_line_id and 'custom_report_qty' not in vals:
+                sale_line = self.env['sale.order.line'].browse(sale_line_id)
+                vals['custom_report_qty'] = sale_line.custom_report_qty
+
+        return super().create(vals_list)
 
 
 class StockMoveLine(models.Model):
@@ -314,4 +327,13 @@ class StockQuant(models.Model):
 
     def _get_inventory_fields_write(self):
         return ['secondary_qty'] + super()._get_inventory_fields_write()
+
+    class StockPicking(models.Model):
+        _inherit = "stock.picking"
+
+        def action_fill_custom_report_qty(self):
+            for picking in self:
+                for move in picking.move_ids_without_package:
+                    if move.product_id and move.state != 'cancel':
+                        move.custom_report_qty = move.secondary_done
 
