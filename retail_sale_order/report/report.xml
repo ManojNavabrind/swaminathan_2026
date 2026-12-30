@@ -176,6 +176,8 @@
                                     <t t-set="sgst" t-value="0"/>
                                     <t t-set="cgst" t-value="0"/>
                                     <t t-foreach="o.order_line" t-as="lines">
+                                        <t t-set="is_box"
+                                           t-value="(lines.name or '').strip().upper().startswith('BOX')"/>
                                         <t t-foreach="lines.tax_id" t-as="taxes">
                                             <t t-foreach="taxes.children_tax_ids" t-as="ids">
                                                 <t t-if="ids.description == 'SGST'">
@@ -190,9 +192,9 @@
                                         </t>
                                         <tr>
                                             <td style="width:10%;text-align:center;">
-                                                <span>
+                                                <t t-if="not is_box">
                                                     <t t-esc="count"/>
-                                                </span>
+                                                </t>
                                             </td>
 
                                             <td style="width:40%;text-align:center;">
@@ -207,6 +209,7 @@
                                                 </span>
                                             </td>
                                             <td style="text-align:center;">
+                                                <t t-if="not is_box">
                                                 <t t-if="lines.product_id.uom_id.category_id.name == 'Weight'">
                                                     <span>
                                                         <t t-esc="int(lines.secondary_qty)"/>
@@ -217,48 +220,61 @@
                                                         <t t-esc="int(lines.product_uom_qty)"/>
                                                     </span>
                                                 </t>
+                                                </t>
                                             </td>
 
                                             <td style="text-align:center;">
+                                                 <t t-if="not is_box">
                                                 <t t-if="lines.product_id.uom_id.category_id.name == 'Weight'">
                                                     <span>
                                                         <t t-esc="lines.product_uom_qty"/>
                                                     </span>
-
                                                     <t t-set="total_weight"
                                                        t-value="total_weight+lines.product_uom_qty"/>
                                                 </t>
+                                                 </t>
                                                 <t t-else="">
                                                     <span>
-
                                                     </span>
                                                 </t>
                                             </td>
                                             <td style="text-align:right;">
+                                                <t t-if="not is_box">
                                                 <span>
                                                     <t t-esc="lines.price_unit"
                                                        t-options='{"widget": "monetary", "display_currency": lines.currency_id}'/>
 
                                                 </span>
+                                                </t>
                                             </td>
                                             <td t-if="o.order_line.filtered(lambda l: l.discount > 0)"
                                                 style="text-align:center;">
+                                                <t t-if="not is_box">
                                                 <t t-esc="lines.discount"/>
+                                                </t>
                                             </td>
                                             <td style="text-align:right;">
+                                                 <t t-if="not is_box">
                                                 <span>
                                                     <t t-esc="lines.price_subtotal"
                                                        t-options='{"widget": "monetary", "display_currency": lines.currency_id}'/>
                                                 </span>
+                                                 </t>
                                             </td>
 
                                         </tr>
-                                        <t t-set="count" t-value="count+1"/>
+                                        <t t-if="not is_box">
+                                            <t t-set="count" t-value="count+1"/>
+                                        </t>
                                         <!--                                        <t t-set="qty" t-value="qty+lines.quantity"/>-->
-                                        <t t-set="total_price" t-value="total_price+lines.price_subtotal"/>
-                                        <t t-set="total_qty" t-value="total_qty+lines.secondary_qty"/>
+                                        <t t-if="not is_box">
+                                            <t t-set="total_price"
+                                               t-value="total_price+lines.price_subtotal"/>
+                                            <t t-set="total_qty"
+                                               t-value="total_qty+lines.secondary_qty"/>
                                         <t t-set="discount" t-value="discount+lines.discount"/>
                                         <t t-set="disc" t-value="disc+(lines.price_unit-lines.price_subtotal)"/>
+                                        </t>
                                     </t>
                                     <tr>
                                         <td style="border-right-color:white"></td>
